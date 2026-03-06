@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Study Buddy – Learn by Teaching</title>
+  <meta name="description" content="Master any subject with the Feynman Technique. Teach concepts to your AI study buddy and get instant feedback." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="login-page">
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="login-wrapper">
+
+    <div class="login-hero">
+      <div class="hero-icon-wrap">
+        <div class="hero-icon"><i class="fas fa-brain"></i></div>
+        <div class="pulse-ring r1"></div>
+        <div class="pulse-ring r2"></div>
+      </div>
+      <h1 class="hero-title">AI Study Buddy</h1>
+      <p class="hero-subtitle">Learn by Teaching</p>
+      <p class="hero-desc">
+        Master any subject using the <strong>Feynman Technique</strong>. Explain concepts to your AI buddy, get instant questions, whiteboard it out, and receive smart feedback.
+      </p>
+      <div class="hero-features">
+        <div class="hf-item"><i class="fas fa-comments"></i> AI-Powered Q&amp;A</div>
+        <div class="hf-item"><i class="fas fa-chalkboard"></i> Interactive Whiteboard</div>
+        <div class="hf-item"><i class="fas fa-chart-line"></i> Progress Tracking</div>
+        <div class="hf-item"><i class="fas fa-star"></i> Instant Feedback</div>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+        <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </button>
+      </div>
+
+      <form id="form-login" class="auth-form" onsubmit="doLogin(event)">
+        <div class="welcome-text">
+          <h2>Welcome Back! <span>👋</span></h2>
+          <p>Continue your learning journey</p>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="login-email" placeholder="you@school.edu" required />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="login-pass" placeholder="••••••••" required />
+            <button type="button" class="eye-btn" onclick="togglePass('login-pass', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label"><input type="checkbox" /> Remember me</label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          <i class="fas fa-rocket"></i> Start Learning
+        </button>
+        <div class="social-divider"><span>or continue with</span></div>
+        <div class="social-btns">
+          <button type="button" class="btn-social"><i class="fab fa-google"></i> Google</button>
+          <button type="button" class="btn-social"><i class="fab fa-microsoft"></i> Microsoft</button>
+        </div>
+      </form>
+
+      <form id="form-signup" class="auth-form hidden" onsubmit="doSignup(event)">
+        <div class="welcome-text">
+          <h2>Join Today! <span>🚀</span></h2>
+          <p>Create your free study account</p>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> First Name</label>
+            <input type="text" placeholder="Alex" required />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Last Name</label>
+            <input type="text" placeholder="Smith" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" placeholder="you@school.edu" required />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-graduation-cap"></i> Grade / Level</label>
+          <select required>
+            <option value="">Select your level…</option>
+            <option>High School</option>
+            <option>Undergraduate</option>
+            <option>Postgraduate</option>
+            <option>Self-learner</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="signup-pass" placeholder="••••••••" required />
+            <button type="button" class="eye-btn" onclick="togglePass('signup-pass', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-group pass-strength-wrap">
+          <div class="pass-strength-bar">
+            <div class="ps-fill" id="ps-fill"></div>
+          </div>
+          <span class="ps-label" id="ps-label">Enter a password</span>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

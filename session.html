@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Session – AI Study Buddy</title>
+    <meta name="description"
+        content="Active study session. Explain concepts to your AI study buddy and get instant feedback." />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="app-page">
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand">
+                <div class="brand-icon"><i class="fas fa-brain"></i></div>
+                <span class="brand-text">Study<strong>Buddy</strong></span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-link active"><i class="fas fa-graduation-cap"></i> Session</a>
+                <a href="index.html" class="nav-link logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content session-main">
+
+        <div class="session-header">
+            <div class="sh-left">
+                <div class="sh-badge"><i class="fas fa-book-open"></i> <span id="sh-subject">Physics</span></div>
+                <h1 id="sh-topic">Newton's Laws of Motion</h1>
+                <p class="sh-difficulty"><i class="fas fa-signal"></i> <span
+                        id="sh-difficulty">Intermediate</span>&nbsp;·&nbsp;<i class="fas fa-clock"></i> <span
+                        id="sh-timer">00:00</span></p>
+            </div>
+            <div class="sh-right">
+                <div class="session-progress-wrap">
+                    <div class="sp-label">Session Progress</div>
+                    <div class="progress-bar-outer">
+                        <div class="progress-bar-inner" id="session-progress-bar" style="width:0%"></div>
+                    </div>
+                    <div class="sp-steps" id="sp-steps">Step 1 of 4</div>
+                </div>
+                <button class="btn-ghost" onclick="endSession()"><i class="fas fa-stop-circle"></i> End Session</button>
+            </div>
+        </div>
+
+        <div class="phase-steps" id="phase-steps">
+            <div class="phase-step active" id="ps-1"><i class="fas fa-comments"></i><span>AI Questions</span></div>
+            <div class="phase-step" id="ps-2"><i class="fas fa-keyboard"></i><span>Your Explanation</span></div>
+            <div class="phase-step" id="ps-3"><i class="fas fa-chalkboard"></i><span>Whiteboard</span></div>
+            <div class="phase-step" id="ps-4"><i class="fas fa-chart-bar"></i><span>Feedback &amp; Score</span></div>
+        </div>
+
+        <div class="session-phase" id="phase-chat">
+            <div class="session-layout">
+                <div class="chat-panel">
+                    <div class="panel-header">
+                        <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                        <div>
+                            <h3>AI Buddy</h3>
+                            <span class="online-badge"><i class="fas fa-circle"></i> Ready to learn!</span>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages"></div>
+                    <div class="chat-input-wrap">
+                        <textarea id="chat-input"
+                            placeholder="Type your answer here… (Press Shift+Enter for new line, Enter to send)"
+                            rows="3"></textarea>
+                        <div class="chat-actions">
+                            <button class="btn-icon" title="Clear" onclick="clearChatInput()"><i
+                                    class="fas fa-times"></i></button>
+                            <button class="btn-primary btn-send" onclick="sendChatMessage()">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tips-panel">
+                    <h3><i class="fas fa-lightbulb icon-yellow"></i> Feynman Tips</h3>
+                    <div class="tip-list">
+                        <div class="tip-item"><span class="tip-num">1</span>
+                            <p>Explain as if teaching a 12-year-old — use simple words.</p>
+                        </div>
+                        <div class="tip-item"><span class="tip-num">2</span>
+                            <p>Avoid jargon. If you use a term, define it immediately.</p>
+                        </div>
+                        <div class="tip-item"><span class="tip-num">3</span>
+                            <p>Use analogies and real-world examples whenever possible.</p>
+                        </div>
+                        <div class="tip-item"><span class="tip-num">4</span>
+                            <p>Gaps in explanation reveal gaps in understanding. That's good!</p>
+                        </div>
+                    </div>
+                    <div class="tip-cta">
+                        <button class="btn-outline btn-full" onclick="proceedToExplain()">
+                            <i class="fas fa-arrow-right"></i> Write Full Explanation →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="session-phase hidden" id="phase-explain">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div class="ph-icon green"><i class="fas fa-keyboard"></i></div>
+                    <div>
+                        <h3>Write Your Explanation</h3>
+                        <p>Explain <strong id="explain-topic"></strong> in your own words.</p>
+                    </div>
+                </div>
+                <div class="explain-toolbar">
+                    <button class="tb-btn" onclick="formatText('bold')"><i class="fas fa-bold"></i></button>
+                    <button class="tb-btn" onclick="formatText('italic')"><i class="fas fa-italic"></i></button>
+                    <button class="tb-btn" onclick="formatText('underline')"><i class="fas fa-underline"></i></button>
+                    <button class="tb-btn" title="Insert bullet"><i class="fas fa-list-ul"></i></button>
+                    <span class="tb-divider">|</span>
+                    <span class="word-count-label"><i class="fas fa-text-width"></i> <span id="word-count">0</span>
+                        words</span>
+                </div>
+                <div class="explain-area" id="explain-area" contenteditable="true"
+                    placeholder="Start explaining here… Be thorough! The AI is watching 👀"></div>
+                <div class="explain-footer">
+                    <span class="char-count"><span id="char-count">0</span> / 2000 chars</span>
+                    <div>
+                        <button class="btn-outline" onclick="switchToPhase('chat')"><i class="fas fa-arrow-left"></i>
+                            Back</button>
+                        <button class="btn-primary" onclick="proceedToWhiteboard()"><i class="fas fa-chalkboard"></i> Go
+                            to Whiteboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="session-phase hidden" id="phase-whiteboard">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div class="ph-icon purple"><i class="fas fa-chalkboard"></i></div>
+                    <div>
+                        <h3>Interactive Whiteboard</h3>
+                        <p>Draw diagrams, charts, or write to reinforce your explanation.</p>
+                    </div>
+                </div>
+                <div class="wb-toolbar" id="wb-toolbar">
+                    <div class="wb-tool-group">
+                        <button class="wb-btn active" id="tool-pen" onclick="setWbTool('pen')" title="Pen"><i
+                                class="fas fa-pen"></i></button>
+                        <button class="wb-btn" id="tool-marker" onclick="setWbTool('marker')" title="Marker"><i
+                                class="fas fa-highlighter"></i></button>
+                        <button class="wb-btn" id="tool-eraser" onclick="setWbTool('eraser')" title="Eraser"><i
+                                class="fas fa-eraser"></i></button>
+                        <button class="wb-btn" id="tool-arrow" onclick="setWbTool('arrow')" title="Arrow line"><i
+                                class="fas fa-long-arrow-alt-right"></i></button>
+                    </div>
+                    <div class="wb-tool-group">
+                        <label class="wb-label">Size</label>
+                        <input type="range" id="wb-size" min="1" max="40" value="4" oninput="updateSize(this.value)" />
+                        <span class="wb-size-val" id="wb-size-val">4px</span>
+                    </div>
+                    <div class="wb-tool-group">
+                        <label class="wb-label">Color</label>
+                        <div class="wb-colors">
+                            <button class="wb-color active" style="background:#1e3a5f" onclick="setWbColor('#1e3a5f')"
+                                title="Navy"></button>
+                            <button class="wb-color" style="background:#16a34a" onclick="setWbColor('#16a34a')"
+                                title="Green"></button>
+                            <button class="wb-color" style="background:#dc2626" onclick="setWbColor('#dc2626')"
+                                title="Red"></button>
+                            <button class="wb-color" style="background:#d97706" onclick="setWbColor('#d97706')"
+                                title="Orange"></button>
+                            <button class="wb-color" style="background:#7c3aed" onclick="setWbColor('#7c3aed')"
+                                title="Purple"></button>
+                            <button class="wb-color" style="background:#ec4899" onclick="setWbColor('#ec4899')"
+                                title="Pink"></button>
+                            <input type="color" id="wb-custom-color" value="#1e3a5f" onchange="setWbColor(this.value)"
+                                title="Custom color" />
+                        </div>
+                    </div>
+                    <div class="wb-tool-group">
+                        <button class="wb-btn" onclick="undoWb()" title="Undo"><i class="fas fa-undo"></i></button>
+                        <button class="wb-btn" onclick="redoWb()" title="Redo"><i class="fas fa-redo"></i></button>
+                        <button class="wb-btn danger" onclick="clearWb()" title="Clear board"><i
+                                class="fas fa-trash"></i></button>
+                        <button class="wb-btn" onclick="downloadWb()" title="Download"><i
+                                class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                <div class="wb-container">
+                    <canvas id="whiteboard" class="whiteboard-canvas"></canvas>
+                </div>
+                <div class="explain-footer">
+                    <button class="btn-outline" onclick="switchToPhase('explain')"><i class="fas fa-arrow-left"></i>
+                        Back</button>
+                    <button class="btn-primary" onclick="proceedToFeedback()">
+                        <i class="fas fa-paper-plane"></i> Submit &amp; Get Feedback
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="session-phase hidden" id="phase-feedback">
+            <div class="feedback-grid">
+
+                <div class="panel-card score-card">
+                    <h3><i class="fas fa-star icon-yellow"></i> Your Score</h3>
+                    <div class="score-circle-wrap">
+                        <div class="score-circle" id="score-circle">
+                            <svg viewBox="0 0 120 120">
+                                <circle class="sc-bg" cx="60" cy="60" r="50" />
+                                <circle class="sc-fill" id="sc-path" cx="60" cy="60" r="50" stroke-dasharray="314"
+                                    stroke-dashoffset="314" />
+                            </svg>
+                            <div class="sc-value-text" id="sc-value">0</div>
+                            <div class="sc-label-text">/ 100</div>
+                        </div>
+                    </div>
+                    <div class="score-grade" id="score-grade">–</div>
+                    <div class="score-metrics" id="score-metrics"></div>
+                </div>
+
+                <div class="panel-card feedback-card">
+                    <h3><i class="fas fa-comments icon-blue"></i> AI Feedback</h3>
+                    <div id="feedback-content"></div>
+                    <div class="feedback-actions">
+                        <button class="btn-outline" onclick="retrySession()"><i class="fas fa-redo"></i> Try
+                            Again</button>
+                        <button class="btn-primary" onclick="goToDashboard()"><i class="fas fa-home"></i> Back to
+                            Dashboard</button>
+                    </div>
+                </div>
+
+                <div class="panel-card strengths-card">
+                    <h3><i class="fas fa-thumbs-up icon-green"></i> Strengths</h3>
+                    <div id="strengths-list" class="tag-list"></div>
+                    <h3 style="margin-top:1.5rem"><i class="fas fa-arrow-up icon-orange"></i> Improve On</h3>
+                    <div id="improvements-list" class="tag-list"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+    <script src="whiteboard.js"></script>
+</body>
+
+</html>

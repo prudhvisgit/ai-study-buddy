@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard – AI Study Buddy</title>
+    <meta name="description"
+        content="Your personal AI Study Buddy dashboard. Start a new study session or track your progress." />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="app-page">
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand">
+                <div class="brand-icon"><i class="fas fa-brain"></i></div>
+                <span class="brand-text">Study<strong>Buddy</strong></span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#new-session" class="nav-link"><i class="fas fa-plus-circle"></i> New Session</a>
+                <a href="#progress" class="nav-link"><i class="fas fa-chart-line"></i> Progress</a>
+                <a href="index.html" class="nav-link logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+
+            <div class="nav-avatar" id="nav-avatar">
+                <div class="avatar-circle">AS</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <div class="avatar-circle sm">AS</div>
+                        <div>
+                            <div class="dropdown-name">Alex Smith</div>
+                            <div class="dropdown-email">alex@school.edu</div>
+                        </div>
+                    </div>
+                    <a href="#"><i class="fas fa-user-circle"></i> My Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+
+            <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <section class="greeting-banner">
+            <div class="greeting-text">
+                <h1>Good afternoon, <span id="user-name">Alex</span>! 👋</h1>
+                <p>Ready to teach something today? Remember — <em>the best way to learn is to teach.</em></p>
+            </div>
+            <div class="greeting-stats">
+                <div class="gs-item">
+                    <span class="gs-num" id="stat-sessions">12</span>
+                    <span class="gs-label">Sessions</span>
+                </div>
+                <div class="gs-item">
+                    <span class="gs-num" id="stat-streak">5🔥</span>
+                    <span class="gs-label">Day Streak</span>
+                </div>
+                <div class="gs-item">
+                    <span class="gs-num" id="stat-score">82%</span>
+                    <span class="gs-label">Avg Score</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card blue">
+                <div class="sc-icon"><i class="fas fa-book-open"></i></div>
+                <div class="sc-info">
+                    <div class="sc-value">12</div>
+                    <div class="sc-label">Topics Studied</div>
+                </div>
+                <div class="sc-trend up"><i class="fas fa-arrow-up"></i> 3 this week</div>
+            </div>
+            <div class="stat-card green">
+                <div class="sc-icon"><i class="fas fa-trophy"></i></div>
+                <div class="sc-info">
+                    <div class="sc-value">82%</div>
+                    <div class="sc-label">Avg Score</div>
+                </div>
+                <div class="sc-trend up"><i class="fas fa-arrow-up"></i> +5% this week</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="sc-icon"><i class="fas fa-clock"></i></div>
+                <div class="sc-info">
+                    <div class="sc-value">7.2h</div>
+                    <div class="sc-label">Study Time</div>
+                </div>
+                <div class="sc-trend neutral"><i class="fas fa-minus"></i> Same as last week</div>
+            </div>
+            <div class="stat-card orange">
+                <div class="sc-icon"><i class="fas fa-fire"></i></div>
+                <div class="sc-info">
+                    <div class="sc-value">5</div>
+                    <div class="sc-label">Day Streak</div>
+                </div>
+                <div class="sc-trend up"><i class="fas fa-arrow-up"></i> Personal best!</div>
+            </div>
+        </section>
+
+        <section class="section-card" id="new-session">
+            <div class="section-header">
+                <h2><i class="fas fa-plus-circle icon-blue"></i> Start a New Study Session</h2>
+                <p>Pick a subject and topic, then let your AI buddy challenge you!</p>
+            </div>
+            <form class="session-form" onsubmit="startSession(event)">
+                <div class="sf-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-book"></i> Subject</label>
+                        <select id="subject" required>
+                            <option value="">Choose a subject…</option>
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                            <option>Chemistry</option>
+                            <option>Biology</option>
+                            <option>Computer Science</option>
+                            <option>History</option>
+                            <option>Economics</option>
+                            <option>Literature</option>
+                            <option>Psychology</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Topic</label>
+                        <input type="text" id="topic" placeholder="e.g. Newton's Laws of Motion" required />
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-sliders-h"></i> Difficulty</label>
+                        <select id="difficulty">
+                            <option>Beginner</option>
+                            <option selected>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-start">
+                    <i class="fas fa-rocket"></i> Start Study Session
+                </button>
+            </form>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title">How It Works</h2>
+            <div class="features-grid">
+                <div class="feature-card" style="--delay:0s">
+                    <div class="fc-icon blue"><i class="fas fa-comments"></i></div>
+                    <h3>AI Asks You</h3>
+                    <p>Your AI buddy asks real questions to test how well you understand the topic.</p>
+                </div>
+                <div class="feature-card" style="--delay:0.1s">
+                    <div class="fc-icon green"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3>You Explain</h3>
+                    <p>Type your explanation or draw it on the interactive whiteboard.</p>
+                </div>
+                <div class="feature-card" style="--delay:0.2s">
+                    <div class="fc-icon purple"><i class="fas fa-magnifying-glass-chart"></i></div>
+                    <h3>AI Analyzes</h3>
+                    <p>The AI analyzes clarity, completeness, and accuracy of your explanation.</p>
+                </div>
+                <div class="feature-card" style="--delay:0.3s">
+                    <div class="fc-icon orange"><i class="fas fa-star"></i></div>
+                    <h3>You Improve</h3>
+                    <p>Get a score, feedback, and suggestions to close knowledge gaps.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="progress">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line icon-green"></i> Progress Tracker</h2>
+                <p>Your recent study sessions and scores</p>
+            </div>
+            <div class="progress-list" id="progress-list">
+            </div>
+        </section>
+
+    </main>
+    <footer class="app-footer">
+        <p><i class="fas fa-brain"></i> AI Study Buddy &nbsp;|&nbsp; Built with the Feynman Technique &nbsp;|&nbsp;
+            <span id="footer-year"></span></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
